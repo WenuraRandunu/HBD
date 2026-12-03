@@ -9,7 +9,7 @@ html = r'''<!DOCTYPE html>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#fff1f5" />
-  <title>Happy Birthday, My Love ❤️</title>
+  <title>Happy Birthday, Mage Manika ❤️</title>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
     :root { --rose:#d94f78; --deep:#7d294b; --ink:#492d3a; --cream:#fff8f5; }
@@ -81,7 +81,7 @@ html = r'''<!DOCTYPE html>
   <section id="memories">
     <div class="section-head">
       <h2>Our Little Moments</h2>
-      <p>Twenty-two memories, countless reasons to smile. Every picture holds a moment I wish I could live all over again.</p>
+      <p>Countless reasons to smile. Every picture holds a moment I wish I could live all over again.</p>
     </div>
     <div class="gallery-wrap"><div class="gallery" id="gallery"></div></div>
   </section>
@@ -172,43 +172,6 @@ html = r'''<!DOCTYPE html>
   </script>
 </body>
 </html>
-'''
-
-readme = """BIRTHDAY WEBSITE — QUICK SETUP
-
-1. Extract this ZIP file.
-2. Open the birthday-website folder.
-3. Put your 22 photos inside the images folder and name them:
-   1.jpg, 2.jpg, 3.jpg ... 22.jpg
-   PNG, JPEG and WebP are also supported (for example, 1.png).
-   Keep the file extensions; the number is the important part.
-4. Add your birthday music file to the main folder and name it:
-   happy-birthday.mp3
-5. Double-click index.html to preview the site in your browser.
-
-MUSIC NOTE
-Browsers usually block audio autoplay. The visitor needs to click
-"Play our birthday song" once; it will then play in a loop.
-
-CUSTOMIZE
-Open index.html in a text editor to change the birthday message,
-letter, heading, or signature. The page is responsive for phones
-and desktops. Internet access is needed for the optional Google Fonts;
-the rest of the page runs locally.
-"""
-
-with open(os.path.join(base, "index.html"), "w", encoding="utf-8") as f:
-    f.write(html)
-with open(os.path.join(base, "README.txt"), "w", encoding="utf-8") as f:
-    f.write(readme)
-with open(os.path.join(base, "images", "PUT_22_PHOTOS_HERE.txt"), "w", encoding="utf-8") as f:
-    f.write("Place your numbered photos here: 1.jpg through 22.jpg (or .jpeg, .png, .webp).")
-
-zip_path = "/mnt/data/birthday-website.zip"
-with zipfile.ZipFile(zip_path, "w", zipfile.ZIP_DEFLATED) as z:
-    for root, _, files in os.walk(base):
-        for name in files:
-            path = os.path.join(root, name)
             arcname = os.path.relpath(path, base)
             z.write(path, os.path.join("birthday-website", arcname))
 
